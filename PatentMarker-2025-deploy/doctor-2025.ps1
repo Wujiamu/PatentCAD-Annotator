@@ -27,6 +27,7 @@ $script:OfflineReport = Join-Path $script:ScriptDir "PatentMarker-doctor-offline
 $script:Rpt = New-Object System.Collections.Generic.List[string]
 $script:Pass = 0; $script:Fail = 0; $script:Warn = 0
 $script:ExitCode = 0
+$scr = $null
 
 # === Internationalization (i18n, console only; report file stays ASCII English) ===
 function Get-SysLang {
@@ -241,11 +242,8 @@ try {
         }
         else {
         if (Test-Path -LiteralPath $script:CadReport) { Remove-Item -LiteralPath $script:CadReport -Force }
-        $scr = Join-Path ([IO.Path]::GetTempPath()) "patmarker-doctor-2025.scr"
+        $scr = Join-Path ([IO.Path]::GetTempPath()) ("patmarker-doctor-2025-" + [guid]::NewGuid().ToString("N") + ".scr")
         @(
-            '_.FILEDIA 0'
-            '_.CMDDIA 0'
-            '_.SECURELOAD 0'
             ('_.NETLOAD "' + $script:DllPath + '"')
             '_.PATDOCTOR'
             '_.QUIT'
@@ -289,7 +287,7 @@ try {
             }
         }
         else {
-            Add-RptResult "PATDOCTOR report" "FAIL" "not generated within 300s (NETLOAD may have failed; see tier 1 findings)"
+            Add-RptResult "PATDOCTOR report" "FAIL" "not generated within 300s (check NETLOAD and the existing trusted-path policy; see tier 1 findings)"
         }
         if (-not $p.HasExited) {
             $p.Kill(); $p.WaitForExit()
@@ -327,6 +325,7 @@ catch {
     }
 }
 finally {
+    if ($scr) { Remove-Item -LiteralPath $scr -Force -ErrorAction SilentlyContinue }
     if (-not $NoPause -and $Host.Name -eq "ConsoleHost") {
         Write-Host ""
         Read-Host (L "Press Enter to close" "按 Enter 键关闭") | Out-Null

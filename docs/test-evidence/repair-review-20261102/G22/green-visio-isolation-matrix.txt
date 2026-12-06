@@ -4,8 +4,8 @@ product=visio
 mode=GREEN (current production)
 powershell=5.1.19041.7802
 os=Microsoft Windows NT 10.0.19045.0
-user=DESKTOP-3VJ2A3B\wjm
-sandbox=C:\Users\wjm\AppData\Local\Temp\PatentMarkerG22Run-f1b17b587e1a4cbcb158cec2d1848d1c
+user=WINDOWS-HOST\REDACTED-USER
+sandbox=%TEMP%\PatentMarkerG22Run-f1b17b587e1a4cbcb158cec2d1848d1c
 
 sha256|install-visio-addin.ps1|D6B8F9654A1BD524FA1B7C11CD810910844A055CA323EC054620F0F0F2DEE78B
 sha256|verify-visio-installer.ps1|C77E261ACEEA43279D2DCE24438C77C9B5825BA2A9E3CD47C539AD6A409B45D6

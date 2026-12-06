@@ -1,6 +1,6 @@
 PatentMarker 2015 部署说明
 ===========================
-版本：1.0.3 candidate (2026-09-12)  待发布
+部署文件版本和哈希见 PatentMarker-release.txt。
 
 
 目标环境：AutoCAD 2015-2024 (R20.x-R24.x)，Windows 7 SP1+

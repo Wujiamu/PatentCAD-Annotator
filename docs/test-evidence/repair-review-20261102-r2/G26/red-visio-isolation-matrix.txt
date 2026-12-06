@@ -4,8 +4,8 @@ product=visio
 mode=RED (pre-fix rollback replayed with the same scaffolding)
 powershell=5.1.19041.7802
 os=Microsoft Windows NT 10.0.19045.0
-user=DESKTOP-3VJ2A3B\wjm
-sandbox=C:\Users\wjm\AppData\Local\Temp\PatentMarkerG26Run-de100a9e273a4d41a91431f9e3441a69
+user=WINDOWS-HOST\REDACTED-USER
+sandbox=%TEMP%\PatentMarkerG26Run-de100a9e273a4d41a91431f9e3441a69
 
 sha256|install-visio-addin.ps1|3D7F2E239EE341037EC098A55DCDEC42E0BA8DE84EAFCA31FE77A909B8112F77
 sha256|verify-visio-installer.ps1|03324A76FF217D234EFF686CC6FDB6FEC967BCDACB625DAC43AB176C41D793B3
@@ -139,7 +139,7 @@ G26: 9 条 Visio 断言失败：stage_restore_fails_registration_state, stage_re
 fails_registration_state, old_moved_restore_fails_registration_absent, new_files_restore_fails_registration_state, new_
 files_restore_fails_registration_absent, first_new_files_restore_ok_log_matches_state, registration_diverged_restore_ok
 _registration_matches_baseline, registration_diverged_restore_ok_log_matches_state
-At C:\Users\wjm\AppData\Local\Temp\PatentMarkerG26Run-de100a9e273a4d41a91431f9e3441a69\verify-visio-installer.ps1:730 c
+At %TEMP%\PatentMarkerG26Run-de100a9e273a4d41a91431f9e3441a69\verify-visio-installer.ps1:730 c
 har:9
 +         throw ("G26: {0} 条 Visio 断言失败：{1}" -f $g26Failed.Count, ($g26 ...
 +         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

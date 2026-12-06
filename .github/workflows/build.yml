@@ -34,6 +34,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   structure-check:
     name: Structure Integrity Check

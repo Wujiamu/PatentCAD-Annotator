@@ -1,5 +1,5 @@
-warning: unable to access 'C:\Users\wjm/.config/git/ignore': Permission denied
-warning: unable to access 'C:\Users\wjm/.config/git/ignore': Permission denied
+warning: unable to access '%USERPROFILE%/.config/git/ignore': Permission denied
+warning: unable to access '%USERPROFILE%/.config/git/ignore': Permission denied
  M .gitignore
  M CHANGELOG.md
  M PatentMarker-2007-deploy/PatentMarker.dll

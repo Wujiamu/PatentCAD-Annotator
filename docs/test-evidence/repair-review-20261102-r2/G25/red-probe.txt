@@ -44,7 +44,7 @@ PASS|A3-panel-matches-disk-none|panel=201|disk=201
 PASS|A3-backup-retained-none|backup_present=False|expected=False|arbitrate_enabled=False
 PASS|A3-status-truthful-none|status=已恢复 CAD 版（CAD 标记已清除）。|expect_success=True
 PASS|A3-open-readonly|opened=True
-PASS|A3-result-readonly|success=False|wrote=False|expected_wrote=False|last_wrote=False|last_error=字典文件为只读: C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r2\G25\probe\bin\Release\net8.0-windows\g25-work\9d925e9ca1994ca4b5c31fff6fc2e804\t.dict.json
+PASS|A3-result-readonly|success=False|wrote=False|expected_wrote=False|last_wrote=False|last_error=字典文件为只读: %WORKSPACE%\docs\test-evidence\repair-review-20261102-r2\G25\probe\bin\Release\net8.0-windows\g25-work\9d925e9ca1994ca4b5c31fff6fc2e804\t.dict.json
 PASS|A3-disk-readonly|disk=301|expected=301
 PASS|A3-loader-readonly|loader=301|expected=301
 PASS|A3-panel-matches-disk-readonly|panel=301|disk=301
@@ -59,7 +59,7 @@ PASS|A3-backup-retained-baseline|backup_present=True|expected=True|arbitrate_ena
 FAIL|A3-status-truthful-baseline|status=检测到 Word 已覆盖 CAD 修改 — 点击「裁决」处理|expect_success=False
 FAIL|A3-status-tells-write-baseline|status=检测到 Word 已覆盖 CAD 修改 — 点击「裁决」处理
 PASS|A3-open-delete-backup|opened=True
-PASS|A3-result-delete-backup|success=False|wrote=True|expected_wrote=True|last_wrote=True|last_error=Dictionary was restored; backup retained: IOException: The process cannot access the file 'C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r2\G25\probe\bin\Release\net8.0-windows\g25-work\8e9825b2e3cb4c439d08d15b6b393eca\t.dict.json.word-20261102-010101.bak' because it is being used by another process.
+PASS|A3-result-delete-backup|success=False|wrote=True|expected_wrote=True|last_wrote=True|last_error=Dictionary was restored; backup retained: IOException: The process cannot access the file '%WORKSPACE%\docs\test-evidence\repair-review-20261102-r2\G25\probe\bin\Release\net8.0-windows\g25-work\8e9825b2e3cb4c439d08d15b6b393eca\t.dict.json.word-20261102-010101.bak' because it is being used by another process.
 PASS|A3-disk-delete-backup|disk=201|expected=201
 PASS|A3-loader-delete-backup|loader=201|expected=201
 FAIL|A3-panel-matches-disk-delete-backup|panel=301|disk=201
@@ -67,7 +67,7 @@ PASS|A3-backup-retained-delete-backup|backup_present=True|expected=True|arbitrat
 FAIL|A3-status-truthful-delete-backup|status=检测到 Word 已覆盖 CAD 修改 — 点击「裁决」处理|expect_success=False
 FAIL|A3-status-tells-write-delete-backup|status=检测到 Word 已覆盖 CAD 修改 — 点击「裁决」处理
 PASS|A3-open-readonly-repeat|opened=True
-PASS|A3-result-readonly-repeat|success=False|wrote=False|expected_wrote=False|last_wrote=False|last_error=字典文件为只读: C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r2\G25\probe\bin\Release\net8.0-windows\g25-work\cfbce89fd5264ba893f485d07357c460\t.dict.json
+PASS|A3-result-readonly-repeat|success=False|wrote=False|expected_wrote=False|last_wrote=False|last_error=字典文件为只读: %WORKSPACE%\docs\test-evidence\repair-review-20261102-r2\G25\probe\bin\Release\net8.0-windows\g25-work\cfbce89fd5264ba893f485d07357c460\t.dict.json
 PASS|A3-disk-readonly-repeat|disk=301|expected=301
 PASS|A3-loader-readonly-repeat|loader=301|expected=301
 PASS|A3-panel-matches-disk-readonly-repeat|panel=301|disk=301

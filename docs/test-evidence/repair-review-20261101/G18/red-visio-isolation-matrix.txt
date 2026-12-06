@@ -1,8 +1,8 @@
 ﻿G18 red: Visio isolation matrix against the PRE-FIX rollback order
 time=2026-11-02 01:14:15 +08:00
-host=DESKTOP-3VJ2A3B  user=wjm  powershell=5.1.19041.7802
+host=WINDOWS-HOST  user=REDACTED-USER  powershell=5.1.19041.7802
 red_source=docs/test-evidence/repair-review-20261101/G18/red-prefix-source (archived pre-fix catch bodies; see its README.txt)
-assembled_run_dir=C:\Users\wjm\AppData\Local\Temp\g18-redrepro-048d598fd70949e98f13a14545687620
+assembled_run_dir=%TEMP%\g18-redrepro-048d598fd70949e98f13a14545687620
 command=powershell.exe -NoProfile -ExecutionPolicy Bypass -File <run>\verify-visio-installer.ps1 -SourceDirectory <run>\dist\Visio
 isolation=TestRegistryRoot Software\PatentMarkerTests\Visio-<guid>; install dir under %TEMP%; no real registry key or Visio path used
 assertions=identical to the green run (same verify-visio-installer.ps1); only the catch bodies differ
@@ -33,7 +33,7 @@ G18: 9 条 Visio 断言失败：uninstall_file_restore_failed_registration_disab
 ninstall_registry_restore_failed_disabled, uninstall_registry_restore_failed_material_kept, uninstall_cleanup_failed_ma
 terial_kept, upgrade_registry_restore_failed_disabled, upgrade_registry_restore_failed_material_kept, upgrade_residue_r
 emoval_blocked_registration_disabled, upgrade_residue_removal_blocked_material_kept
-At C:\Users\wjm\AppData\Local\Temp\g18-redrepro-048d598fd70949e98f13a14545687620\verify-visio-installer.ps1:343 char:9
+At %TEMP%\g18-redrepro-048d598fd70949e98f13a14545687620\verify-visio-installer.ps1:343 char:9
 +         throw ("G18: {0} 条 Visio 断言失败：{1}" -f $g18Failed.Count, ($g18 ...
 +         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : OperationStopped: (G18: 9 条 Visio ...d_material_kept:String) [], RuntimeException

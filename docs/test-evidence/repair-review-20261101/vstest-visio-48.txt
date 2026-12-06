@@ -9,7 +9,7 @@ VSTest 版本 17.11.1 (x64)
 
 正在启动测试执行，请稍候...
 总共 1 个测试文件与指定模式相匹配。
-结果文件: C:\Users\wjm\AppData\Local\Temp\PatentMarker-VSTest-4af1a2a0335d43c8a6ffcf77c56706ad\results.trx
+结果文件: %TEMP%\PatentMarker-VSTest-4af1a2a0335d43c8a6ffcf77c56706ad\results.trx
 
 已通过! - 失败:     0，通过:    48，已跳过:     0，总计:    48，持续时间: 969 ms - PatentOffice.Visio.CodeTests.dll (net48)
-PASS|VSTEST|PatentOffice.Visio.CodeTests|48/48|trx=C:\Users\wjm\AppData\Local\Temp\PatentMarker-VSTest-4af1a2a0335d43c8a6ffcf77c56706ad\results.trx
+PASS|VSTEST|PatentOffice.Visio.CodeTests|48/48|trx=%TEMP%\PatentMarker-VSTest-4af1a2a0335d43c8a6ffcf77c56706ad\results.trx

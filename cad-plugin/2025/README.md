@@ -1,16 +1,16 @@
-# PatentCAD-Annotator 2025 — AutoCAD 2025~2026+ 适配版
+# PatentCAD-Annotator 2025 适配组
 
 > **状态：已完成（1.0.0）**
 > AutoCAD 2025 迁移到 .NET 8，使用 System.Text.Json，零外部依赖。
 >
-> **兼容性：本版本仅适用于 AutoCAD 2025 及更高版本，不可用于其他版本的 AutoCAD。需要 Windows 10+。**
+> 此包面向采用 .NET 8 的 AutoCAD 2025 和 2026。AutoCAD 2026.1.2 起改用 .NET 10，当前包尚未在这一运行时实机验收。 [Autodesk 托管 .NET 兼容表](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Customization/files/GUID-A6C680F2-DE2E-418A-A182-E4884073338A.htm)
 
 ## 目标环境
 
 | 项目 | 值 |
 |------|-----|
 | 操作系统 | Windows 10 1607+ / Windows 11 |
-| AutoCAD | 2025, 2026+ (R25+) |
+| AutoCAD | 2025 和采用 .NET 8 的 2026 |
 | .NET | 8.0 (Core，脱离 .NET Framework) |
 | 编译器 | VS2022+ / .NET SDK 风格 csproj |
 | 托管程序集 | acdbmgd.dll + acmgd.dll + accoremgd.dll |
@@ -29,7 +29,7 @@
 
 ## 编译步骤
 
-1. 从 AutoCAD 2025+ 安装目录复制 `acdbmgd.dll`、`acmgd.dll`、`accoremgd.dll` 到 `PatentMarker/lib/`
+1. 从对应的 AutoCAD 2025 或 2026 安装目录复制 `acdbmgd.dll`、`acmgd.dll`、`accoremgd.dll` 到 `PatentMarker/lib/`
 2. 确保已安装 .NET 8 SDK
 3. 在 `PatentMarker/` 目录执行：`dotnet build -c Release`
 4. 输出：`PatentMarker/bin/Release/net8.0-windows/PatentMarker.dll`

@@ -13,6 +13,11 @@
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
   <!-- AutoCAD 2025/2026+ managed DLLs -->
   <!-- 请从 AutoCAD 2025+ 安装目录复制到 lib\ 目录 -->
   <ItemGroup>

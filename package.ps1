@@ -153,7 +153,7 @@ function Invoke-IlRepack {
 
     $outDll = Join-Path $stage "PatentMarker.dll"
     $libDir = Join-Path $root "cad-plugin\$ver\PatentMarker\lib"
-    $output = & $ilrepack "/out:$outDll" "/target:library" "/internalize" "/lib:$libDir" $sourceDll $newtonsoftPath 2>&1
+    $output = & $ilrepack "/out:$outDll" "/target:library" "/internalize" "/ndebug" "/lib:$libDir" $sourceDll $newtonsoftPath 2>&1
     $exitCode = $LASTEXITCODE
     $output | ForEach-Object { Write-Host $_ }
     if ($exitCode -ne 0 -or -not (Test-Path -LiteralPath $outDll)) {
@@ -171,21 +171,25 @@ function Stage-Version {
     if (Test-Path -LiteralPath $stage) { Fail "Stage directory already exists; choose a new OutputRoot: $stage" }
 
     New-Item -ItemType Directory -Path $stage -Force | Out-Null
-    foreach ($item in Get-ChildItem -LiteralPath $template -Force) {
-        # Deployment templates are also used as live install directories, so
-        # they contain logs, doctor reports, generated LSP files and timestamped
-        # DLL backups.  Only installer assets belong in a release archive.
-        if ($item.PSIsContainer) {
-            if ($item.Name -ne "vba") { continue }
-        }
-        else {
-            if ($item.Name -in @("PatentMarker.dll", "PatentMarker.repacked.dll", "PatentMarker.repacked.pdb")) { continue }
-            if ($item.Name -like "*.bak.*" -or
-                $item.Name -like "*report*.txt" -or
-                $item.Extension -in @(".log", ".lsp")) { continue }
-            if ($item.Extension -notin @(".bat", ".vbs", ".ps1", ".txt", ".dotm")) { continue }
-        }
-        Copy-Item -LiteralPath $item.FullName -Destination (Join-Path $stage $item.Name) -Recurse -Force
+    # Deployment templates are also live install directories. Copy only the
+    # declared assets so local files cannot enter a release based on extension.
+    $cadScriptExtension = if ($ver -eq "2025") { "ps1" } else { "vbs" }
+    $installerFiles = @(
+        "README.txt", "PatentMarker.dotm", "install-vba.vbs", "uninstall-vba.vbs",
+        "install-$ver.$cadScriptExtension", "uninstall-$ver.$cadScriptExtension", "doctor-$ver.$cadScriptExtension"
+    )
+    if ($ver -eq "2007") { $installerFiles += "install-2007.bat" }
+    foreach ($file in $installerFiles) {
+        Copy-Item -LiteralPath (Join-Path $template $file) -Destination $stage
+    }
+    $stagedVba = New-Item -ItemType Directory -Path (Join-Path $stage "vba")
+    foreach ($file in $vbaFiles) {
+        Copy-Item -LiteralPath (Join-Path $template "vba\$file") -Destination $stagedVba.FullName
+    }
+    Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination $stage
+    if ($ver -in @("2013", "2015")) {
+        $jsonLicense = Join-Path $root "office-com-addin\third-party\Newtonsoft.Json-LICENSE.md"
+        Copy-Item -LiteralPath $jsonLicense -Destination $stage
     }
 
     if ($ver -eq "2013" -or $ver -eq "2015") {

@@ -2,7 +2,7 @@
 
 ## 失败契约与初始状态
 
-- 时间：2026-10-04 00:28 起，Asia/Shanghai；执行身份为当前 Windows 用户 `wjm`。Windows 10 x64，Word 16.0.20430 x64。
+- 时间：2026-10-04 00:28 起，Asia/Shanghai；执行身份为当前 Windows 用户 `REDACTED-USER`。Windows 10 x64，Word 16.0.20430 x64。
 - 源码基线：`b17962c`，开始时仅有用户已有的未跟踪实验目录；本次修改保留这些目录。完整本机产物在忽略目录 `test-results/word-entry-20261004/`。
 - 修改前规范、2025 部署和真实 Startup 的 `PatentMarker.dotm` SHA-256：`2F3E4C46DAAC61225648EA5905507EAAC6EBF602947F074C93CE2CEF91457BC8`。实际加载位置：`%APPDATA%/Microsoft/Word/STARTUP/PatentMarker.dotm`。
 - 初始状态：用户关闭已有 Word 后，在本轮拥有的新进程/临时文档测试。其他 Startup 模板（包括 `PatentTools.dotm`）及 Normal 均保留。

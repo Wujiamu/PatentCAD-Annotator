@@ -1,71 +1,71 @@
 WARNING: 
-安装未完成，未部署产品文件（安装前没有旧版安装）：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native
+安装未完成，未部署产品文件（安装前没有旧版安装）：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native
 -installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
-已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
+已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 %WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
 下次正常启动 PowerPoint 会自动打开：专利标注字典工具 · PowerPoint。
 面板关闭或最小化后，从 Windows 任务栏或 Alt+Tab 恢复。入口与加载项检查见本包 README.md。
-已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
+已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 %WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
 下次正常启动 PowerPoint 会自动打开：专利标注字典工具 · PowerPoint。
 面板关闭或最小化后，从 Windows 任务栏或 Alt+Tab 恢复。入口与加载项检查见本包 README.md。
 WARNING: 
-安装未完成，已恢复旧版产品文件与原注册项：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native-ins
+安装未完成，已恢复旧版产品文件与原注册项：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native-ins
 taller-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
 已卸载 PatentOffice.PowerPointAddIn，并移除产品专属文件和 HKCU 注册项。
-已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
+已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 %WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
 下次正常启动 PowerPoint 会自动打开：专利标注字典工具 · PowerPoint。
 面板关闭或最小化后，从 Windows 任务栏或 Alt+Tab 恢复。入口与加载项检查见本包 README.md。
 WARNING: 
-卸载未完成，已从恢复副本还原完整产品文件并恢复原注册项：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\nat
+卸载未完成，已从恢复副本还原完整产品文件并恢复原注册项：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\nat
 ive-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
 PASS: G14 部分删除失败后从恢复副本还原完整文件集与注册项。
 WARNING: 测试故障注入：从恢复副本还原产品文件失败。
 WARNING: 
-卸载失败且未能确认完整还原，加载项保持停用。恢复副本保留于：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\n
+卸载失败且未能确认完整还原，加载项保持停用。恢复副本保留于：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\n
 ative-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\.PowerPoint.recovery-4b3a63195672449d
-b90e1146899f7815；卸载暂存目录：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native-
+b90e1146899f7815；卸载暂存目录：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native-
 installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\.PowerPoint.uninstall-af2a049a0f744793bdf3e
 de7ba60062a
 WARNING: 
 恢复原注册表项失败：Software\PatentMarkerOfficeAddinTests\c9ac550981574634b854f255adc0161a\Classes\CLSID\{4E9B0E7A-4D92-47AF-A9D7
 -7E769CB367D8}：测试故障注入：注册表恢复单步失败。
 WARNING: 
-卸载失败：产品文件已还原，但原注册项未能恢复（加载项保持停用）。恢复副本保留于：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-202
+卸载失败：产品文件已还原，但原注册项未能恢复（加载项保持停用）。恢复副本保留于：%WORKSPACE%\docs\test-evidence\repair-review-202
 61102-r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\.PowerPoint.recovery-95979b
-a1ac4d4e69b8395636853250a7；卸载暂存目录：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-
+a1ac4d4e69b8395636853250a7；卸载暂存目录：%WORKSPACE%\docs\test-evidence\repair-review-20261102-
 r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\.PowerPoint.uninstall-1a03ba526ac
 a47278770fb24d67e0fec
 WARNING: 
-测试故障注入：清理恢复材料失败。恢复副本保留于：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native-
+测试故障注入：清理恢复材料失败。恢复副本保留于：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native-
 installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\.PowerPoint.recovery-20457affc0ff411baa533c
-3a0137198f；卸载暂存目录：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native-instal
+3a0137198f；卸载暂存目录：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native-instal
 ler-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\.PowerPoint.uninstall-de05836c8d4844a8a11ae40d587
 24052
 WARNING: 
-卸载未完成，已从恢复副本还原完整产品文件并恢复原注册项：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\nat
+卸载未完成，已从恢复副本还原完整产品文件并恢复原注册项：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\nat
 ive-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
 WARNING: 测试故障注入：新安装目录半删除。
 WARNING: 
-安装未完成，已恢复旧版产品文件与原注册项：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native-ins
+安装未完成，已恢复旧版产品文件与原注册项：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native-ins
 taller-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
 WARNING: 
 恢复原注册表项失败：Software\PatentMarkerOfficeAddinTests\c9ac550981574634b854f255adc0161a\Classes\CLSID\{4E9B0E7A-4D92-47AF-A9D7
 -7E769CB367D8}：测试故障注入：注册表恢复单步失败。
 WARNING: 
-安装失败：旧版产品文件已还原，但原注册项未能恢复（加载项保持停用）。旧目录备份保留于：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-
+安装失败：旧版产品文件已还原，但原注册项未能恢复（加载项保持停用）。旧目录备份保留于：%WORKSPACE%\docs\test-evidence\repair-review-
 20261102-r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\.PowerPoint.rollback-874
 b028d1848492fbdb4e93a32660525
 WARNING: 测试故障注入：新安装目录半删除。
 WARNING: 测试故障注入：新安装残片被占用，无法隔离或移除。
 WARNING: 
-清理阻挡旧目录还原的残片失败：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\native-installer
+清理阻挡旧目录还原的残片失败：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\native-installer
 -temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
 WARNING: 
-还原的旧产品目录未通过完整性与哈希核对：目标目录缺少匹配的产品所有权清单，已拒绝覆盖或删除：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-revi
+还原的旧产品目录未通过完整性与哈希核对：目标目录缺少匹配的产品所有权清单，已拒绝覆盖或删除：%WORKSPACE%\docs\test-evidence\repair-revi
 ew-20261102-r3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\PowerPoint
 WARNING: 
-安装失败且未能确认旧版完整还原，加载项保持停用。旧目录备份保留于：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r
+安装失败且未能确认旧版完整还原，加载项保持停用。旧目录备份保留于：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r
 3\native-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\.PowerPoint.rollback-7ed8b5e8ebe54
-2ab8b84dd4bf33e48e0；新目录残片：C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102-r3\nativ
+2ab8b84dd4bf33e48e0；新目录残片：%WORKSPACE%\docs\test-evidence\repair-review-20261102-r3\nativ
 e-installer-temp\PatentMarkerOfficeAddinTest-c9ac550981574634b854f255adc0161a\.PowerPoint.failed-aad8a7ee45884ab6b9c22b
 90355c847c
 PASS: G18 uninstall_file_restore_failed_registration_disabled — 注册项全部移除，加载项保持停用

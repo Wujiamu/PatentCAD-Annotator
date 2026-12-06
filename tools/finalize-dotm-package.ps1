@@ -44,8 +44,34 @@ function Xml-ToString([xml]$Document) {
 $stream = [IO.File]::Open($resolved, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
 $archive = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Update, $false)
 try {
-    if ($null -eq $archive.GetEntry("word/vbaProject.bin")) {
+    $vbaProject = $archive.GetEntry("word/vbaProject.bin")
+    if ($null -eq $vbaProject) {
         throw "DOTM has no word/vbaProject.bin"
+    }
+    $projectStream = $vbaProject.Open()
+    $projectBytes = [IO.MemoryStream]::new()
+    try {
+        $projectStream.CopyTo($projectBytes)
+        $projectText = [Text.Encoding]::ASCII.GetString($projectBytes.ToArray()).Replace([string][char]0, '')
+        if ($projectText -match '[A-Z]:[\\/]Users[\\/](?!Public[\\/])[^\\/\x00\r\n]+[\\/]') {
+            throw 'DOTM contains a personal Windows profile path. Rebuild with the neutral build temp directory.'
+        }
+    } finally {
+        $projectStream.Dispose()
+        $projectBytes.Dispose()
+    }
+
+    $coreName = 'docProps/core.xml'
+    $coreText = Read-EntryText $archive $coreName
+    if ($null -ne $coreText) {
+        [xml]$core = $coreText
+        $coreNs = [Xml.XmlNamespaceManager]::new($core.NameTable)
+        $coreNs.AddNamespace('cp', 'http://schemas.openxmlformats.org/package/2006/metadata/core-properties')
+        $coreNs.AddNamespace('dc', 'http://purl.org/dc/elements/1.1/')
+        foreach ($author in $core.SelectNodes('/cp:coreProperties/dc:creator | /cp:coreProperties/cp:lastModifiedBy', $coreNs)) {
+            $author.InnerText = 'PatentMarker'
+        }
+        Write-EntryText $archive $coreName (Xml-ToString $core)
     }
 
     $contentTypesText = Read-EntryText $archive "[Content_Types].xml"

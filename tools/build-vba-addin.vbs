@@ -7,10 +7,13 @@ Option Explicit
 Const wdDoNotSaveChanges = 0
 Const wdFormatXMLTemplateMacroEnabled = 15
 Const msoAutomationSecurityForceDisable = 3
+Const vbext_ct_StdModule = 1
+Const vbext_ct_ClassModule = 2
+Const vbext_ct_MSForm = 3
 
 Dim fso, shell, scriptDir, vbaDir, outputPath, outputDir, tempPath, backupPath
 Dim word, doc, project, component, normalPath, normalExisted, normalSnapshotPath
-Dim failure, buildSucceeded, oldOutputMoved
+Dim failure, buildSucceeded, oldOutputMoved, buildTempFolder
 
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
@@ -21,6 +24,7 @@ Set project = Nothing
 Set component = Nothing
 buildSucceeded = False
 oldOutputMoved = False
+buildTempFolder = ""
 
 If WScript.Arguments.Count <> 2 Then Fail "usage: build-vba-addin.vbs <vba-directory> <output-dotm>"
 vbaDir = fso.GetAbsolutePathName(WScript.Arguments(0))
@@ -47,6 +51,7 @@ wordCount = CountWordProcesses(failure)
 If wordCount < 0 Then Fail "cannot determine whether Word is running: " & failure
 If wordCount > 0 Then Fail "Word is already running; close it so the builder cannot attach to user work"
 
+SetupBuildTemp
 On Error Resume Next
 Err.Clear
 Set word = CreateObject("Word.Application")
@@ -80,15 +85,20 @@ For Each fileName In Array("Patterns.bas", "DictModel.bas", "JsonWriter.bas", "P
     Set component = Nothing
 Next
 
-Dim compileProbe
-Err.Clear
-compileProbe = word.Run("AutoExport.GetDiagnosticStatus")
-If Err.Number <> 0 Then CaptureAndFail "VBA compile/execution probe failed"
+If Not HasExpectedComponents(project, failure) Then Fail "component contract failed: " & failure
 
 Err.Clear
 doc.SaveAs2 tempPath, wdFormatXMLTemplateMacroEnabled
 If Err.Number <> 0 Then CaptureAndFail "cannot save staged macro-enabled template"
 If Not fso.FileExists(tempPath) Then CaptureAndFail "Word reported success but staged add-in is missing"
+
+Dim compileProbe
+Err.Clear
+compileProbe = word.Run("AutoExport.GetRuntimeEvidenceForDiagnostics")
+If Err.Number <> 0 Then CaptureAndFail "VBA compile/execution probe failed"
+If InStr(1, CStr(compileProbe), ";template=" & doc.FullName & ";", 1) = 0 Then
+    Fail "compile probe did not run in the staged add-in"
+End If
 
 ' The first SaveAs converts a document into a template but Word can omit
 ' word/vbaData.xml (the macro discovery metadata used by AutoExec). Mark the
@@ -98,8 +108,6 @@ Err.Clear
 doc.Saved = False
 doc.Save
 If Err.Number <> 0 Then CaptureAndFail "cannot finalize staged template macro metadata"
-
-If Not HasExpectedComponents(project, failure) Then CaptureAndFail "component contract failed: " & failure
 
 doc.Close wdDoNotSaveChanges
 Set component = Nothing
@@ -161,21 +169,30 @@ On Error GoTo 0
 
 If Not fso.FileExists(outputPath) Then FailAfterWord "canonical add-in is missing after activation"
 buildSucceeded = True
+RemoveBuildTemp
 WScript.Echo "PASS|L2_ADDIN_BUILD|output=" & outputPath & "|normal_unchanged=true|components=8"
 If oldOutputMoved Then WScript.Echo "INFO|previous_addin_backup=" & backupPath
 WScript.Quit 0
 
 Function HasExpectedComponents(ByVal vbaProject, ByRef errorText)
     On Error Resume Next
-    Dim names, expectedName, c, found
+    Dim names, types, index, expectedName, c, found
     names = Array("Patterns", "DictModel", "JsonWriter", "PatentExtractor", "AutoExport", _
         "PatentMarkerBootstrap", "clsSaveHook", "PatentDictPanel")
+    types = Array(vbext_ct_StdModule, vbext_ct_StdModule, vbext_ct_StdModule, vbext_ct_StdModule, _
+        vbext_ct_StdModule, vbext_ct_StdModule, vbext_ct_ClassModule, vbext_ct_MSForm)
     errorText = ""
-    For Each expectedName In names
+    For index = 0 To UBound(names)
+        expectedName = names(index)
         found = False
         Err.Clear
         For Each c In vbaProject.VBComponents
             If StrComp(c.Name, expectedName, 1) = 0 Then
+                If c.Type <> types(index) Then
+                    errorText = expectedName & " was imported as type " & c.Type & ", expected " & types(index)
+                    HasExpectedComponents = False
+                    Exit Function
+                End If
                 found = True
                 Exit For
             End If
@@ -280,6 +297,37 @@ Sub CloseOwnedWord()
     On Error GoTo 0
 End Sub
 
+Sub SetupBuildTemp()
+    Dim publicDocuments, stagingPath, environment
+    ' MSForms records the VBE cache path in the compiled project.
+    publicDocuments = fso.BuildPath(shell.ExpandEnvironmentStrings("%PUBLIC%"), "Documents")
+    stagingPath = fso.BuildPath(publicDocuments, "PatentMarker-VBE-" & fso.GetTempName)
+    On Error Resume Next
+    Err.Clear
+    fso.CreateFolder stagingPath
+    If Err.Number <> 0 Then CaptureAndFail "cannot create a neutral build temp directory"
+    buildTempFolder = stagingPath
+    Set environment = shell.Environment("PROCESS")
+    environment("TEMP") = buildTempFolder
+    environment("TMP") = buildTempFolder
+    If Err.Number <> 0 Then CaptureAndFail "cannot assign the neutral build temp directory"
+    On Error GoTo 0
+End Sub
+
+Sub RemoveBuildTemp()
+    On Error Resume Next
+    If normalSnapshotPath <> "" Then
+        If fso.FileExists(normalSnapshotPath) Then Exit Sub
+    End If
+    If buildTempFolder <> "" Then
+        If fso.FolderExists(buildTempFolder) Then
+            If (fso.GetFolder(buildTempFolder).Attributes And 1024) = 0 Then fso.DeleteFolder buildTempFolder, True
+        End If
+        If Err.Number <> 0 Then WScript.Echo "WARN|L2_ADDIN_BUILD|temporary build directory could not be removed"
+    End If
+    On Error GoTo 0
+End Sub
+
 Sub CaptureAndFail(ByVal prefix)
     Dim number, description
     number = Err.Number
@@ -324,6 +372,7 @@ Sub Fail(ByVal message)
             End If
         End If
     End If
+    RemoveBuildTemp
     WScript.Echo "FAIL|L2_ADDIN_BUILD|" & message
     WScript.Quit 1
 End Sub

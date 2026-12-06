@@ -17,6 +17,6 @@ MACRO_LIST_OK
 FORM_IMPORTED
 PANEL_PROBE_OK
 JSON_CREATED bytes=310
-JSON_PATH C:\Users\wjm\AppData\Local\Temp\PatentMarkerPanel-rad8E00F\panel.dict.json
+JSON_PATH %TEMP%\PatentMarkerPanel-rad8E00F\panel.dict.json
 PASS
-PASS|L2_PANEL_SOURCE_IMPORT|C:\Users\wjm\AppData\Local\Temp\PatentMarkerPanel-rad8E00F\panel.dict.json|C:\Users\wjm\AppData\Local\Temp\PatentMarkerPanel-rad8E00F\test.log
+PASS|L2_PANEL_SOURCE_IMPORT|%TEMP%\PatentMarkerPanel-rad8E00F\panel.dict.json|%TEMP%\PatentMarkerPanel-rad8E00F\test.log

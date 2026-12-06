@@ -376,11 +376,8 @@ Else
     If fso.FileExists(cadReport) Then fso.DeleteFile cadReport
 
     Dim scrPath, tsScr
-    scrPath = fso.BuildPath(fso.GetSpecialFolder(2).Path, "patmarker-doctor.scr")
-    Set tsScr = fso.CreateTextFile(scrPath, True)
-    tsScr.WriteLine "_.FILEDIA 0"
-    tsScr.WriteLine "_.CMDDIA 0"
-    tsScr.WriteLine "_.SECURELOAD 0"
+    scrPath = fso.BuildPath(fso.GetSpecialFolder(2).Path, "patmarker-doctor-" & fso.GetBaseName(fso.GetTempName) & ".scr")
+    Set tsScr = fso.CreateTextFile(scrPath, False)
     tsScr.WriteLine "_.NETLOAD """ & dllPath & """"
     tsScr.WriteLine "_.PATDOCTOR"
     tsScr.WriteLine "_.QUIT"
@@ -403,7 +400,7 @@ Else
         WScript.Sleep 3000 ' let the report writer finish flushing
         RptResult "PATDOCTOR report", "PASS", cadReport
     Else
-        RptResult "PATDOCTOR report", "FAIL", "not generated within " & ONLINE_TIMEOUT_SEC & "s (NETLOAD may have failed; see tier 1 findings)"
+        RptResult "PATDOCTOR report", "FAIL", "not generated within " & ONLINE_TIMEOUT_SEC & "s (check NETLOAD and the existing trusted-path policy; see tier 1 findings)"
     End If
     If exec.Status = 0 Then
         On Error Resume Next
@@ -411,6 +408,7 @@ Else
         On Error GoTo 0
         Rpt "  Note: AutoCAD was still running after the wait and has been terminated."
     End If
+    If fso.FileExists(scrPath) Then fso.DeleteFile scrPath
     End If
 End If
 Rpt ""

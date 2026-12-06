@@ -22,8 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Stage the demo pages
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/patentmarker-pages"
+          cp demo/PatentMarker-Demo{,-v2,-v3,-v4,-v5}.html "$RUNNER_TEMP/patentmarker-pages/"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: demo
+          path: ${{ runner.temp }}/patentmarker-pages
       - id: deployment
         uses: actions/deploy-pages@v4

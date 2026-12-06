@@ -45,12 +45,9 @@ $dictJson = @'
 '@
 [IO.File]::WriteAllText($dict, $dictJson, (New-Object Text.UTF8Encoding($false)))
 @(
-    '_.FILEDIA 0'
-    '_.CMDDIA 0'
     '_.SAVEAS'
     '2018'
     ('"' + $dwg + '"')
-    '_.SECURELOAD 0'
     ('_.NETLOAD "' + $dll + '"')
     '_.PATDOCTOR'
     '_.QUIT'

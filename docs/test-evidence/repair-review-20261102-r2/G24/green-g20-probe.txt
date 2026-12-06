@@ -22,7 +22,7 @@ PASS|valid-valid-keep|success=True|backup_present=False
 PASS|bad-current-valid-backup-keep-disabled|enabled=False
 PASS|bad-current-valid-backup-restore|success=True|error=<none>
 PASS|both-bad-preserve-files|keep=False|restore=False|current_kept=True|backup_kept=True
-PASS|both-bad-shows-both-reasons|opened=True|keep_enabled=False|restore_enabled=False|has_current_reason=True|has_backup_reason=True|reason=Word 端已覆盖 CAD 的修改。CAD 原版已备份为: / C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261102\G20\probe\bin\Release\net8.0-windows\g20-work\f07a95d0003e4837a0eacf66b9965d9d\t.dict.json.word-20261102-010101.bak /  / 请选择保留哪一版: / 采用 Word 版: Current dictionary cannot be parsed. / 恢复 CAD 版: Backup dictionary cannot be parsed.
+PASS|both-bad-shows-both-reasons|opened=True|keep_enabled=False|restore_enabled=False|has_current_reason=True|has_backup_reason=True|reason=Word 端已覆盖 CAD 的修改。CAD 原版已备份为: / %WORKSPACE%\docs\test-evidence\repair-review-20261102\G20\probe\bin\Release\net8.0-windows\g20-work\f07a95d0003e4837a0eacf66b9965d9d\t.dict.json.word-20261102-010101.bak /  / 请选择保留哪一版: / 采用 Word 版: Current dictionary cannot be parsed. / 恢复 CAD 版: Backup dictionary cannot be parsed.
 PASS|stale-current-changed-after-open-refused|succeeded=False|newer_bytes_kept=True|backup_kept=True|dialog_message=裁决失败: 字典或图纸已变化，请重载并重新打开对话框。
 PASS|stale-backup-changed-after-open-refused|succeeded=False|current_kept=True|changed_backup_kept=True|dialog_message=裁决失败: 字典或图纸已变化，请重载并重新打开对话框。
 SUMMARY: passed=26 failed=0 skipped=0

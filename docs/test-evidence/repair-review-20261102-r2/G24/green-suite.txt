@@ -1,10 +1,10 @@
-﻿C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\cad-plugin\2025\PatentMarker.Tests\PatentMarker.Tests.csproj : warning NU1900: 获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。
-C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\cad-plugin\2025\PatentMarker.Tests\PatentMarker.Tests.csproj : warning NU1900: 获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。
+﻿%WORKSPACE%\cad-plugin\2025\PatentMarker.Tests\PatentMarker.Tests.csproj : warning NU1900: 获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。
+%WORKSPACE%\cad-plugin\2025\PatentMarker.Tests\PatentMarker.Tests.csproj : warning NU1900: 获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。
 
 已成功生成。
 
-C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\cad-plugin\2025\PatentMarker.Tests\PatentMarker.Tests.csproj : warning NU1900: 获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。
-C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\cad-plugin\2025\PatentMarker.Tests\PatentMarker.Tests.csproj : warning NU1900: 获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。
+%WORKSPACE%\cad-plugin\2025\PatentMarker.Tests\PatentMarker.Tests.csproj : warning NU1900: 获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。
+%WORKSPACE%\cad-plugin\2025\PatentMarker.Tests\PatentMarker.Tests.csproj : warning NU1900: 获取包漏洞数据时出错: 无法加载源 https://api.nuget.org/v3/index.json 的服务索引。
     2 个警告
     0 个错误
 

@@ -1,10 +1,10 @@
 # 版本规划
 
-> **状态：规划已随 1.0.0 正式发布落地。** 本文件说明"5 个版本"这一技术分版（覆盖 AutoCAD 2007—2026+），不涉及对外发布版本号 —— 对外版本从 **1.0.0** 开始（见根 `CHANGELOG.md`）。此处"版本"均指 `cad-plugin/<年份>/` 目录（API 断代适配版），而非发布版本。
+> **状态：规划已随 1.0.0 正式发布落地。** 本文件说明"5 个版本"这一技术分版（覆盖 AutoCAD 2007—2026 的五个适配组），不涉及对外发布版本号 —— 对外版本从 **1.0.0** 开始（见根 `CHANGELOG.md`）。此处"版本"均指 `cad-plugin/<年份>/` 目录（API 断代适配版），而非发布版本。
 
 ## 概述
 
-PatentCAD-Annotator 面向 AutoCAD 2007 至 2026+ 全部版本，需覆盖 Win7 到 Win11 用户。由于 AutoCAD 的托管 API 与 .NET 运行时强绑定，且不同版本的 API 能力存在断代（最关键的是 MLeader 的引入），单份源码无法覆盖全部目标。
+PatentCAD-Annotator 面向 AutoCAD 2007 到 2026 的多个宿主代际。各年份的运行环境和验收范围以发行说明为准。由于 AutoCAD 的托管 API 与 .NET 运行时强绑定，且不同版本的 API 能力存在断代（最关键的是 MLeader 的引入），单份源码无法覆盖全部目标。
 
 最终划分为 **5 个版本**，其中 4 个兼容 Win7，1 个面向 Win10+。
 
@@ -16,7 +16,7 @@ PatentCAD-Annotator 面向 AutoCAD 2007 至 2026+ 全部版本，需覆盖 Win7 
 | `cad-plugin/2010/` | 2010, 2011, 2012 | 3.5 | Win7 | MLeader（F 方案） | SimpleJson（零依赖） |
 | `cad-plugin/2013/` | 2013, 2014 | 4.0 | Win7 | MLeader（F 方案） | Newtonsoft.Json（ILRepack 合并） |
 | `cad-plugin/2015/` | 2015—2024 | 4.5 | Win7 | MLeader（F 方案） | Newtonsoft.Json（ILRepack 合并） |
-| `cad-plugin/2025/` | 2025, 2026+ | 8.0 | Win10+ | MLeader（F 方案） | System.Text.Json（内置） |
+| `cad-plugin/2025/` | 2025 和采用 .NET 8 的 2026 | 8.0 | Win10+ | MLeader（F 方案） | System.Text.Json（内置） |
 
 ## 分版理由
 
@@ -32,7 +32,7 @@ AutoCAD 2007 的托管 API 尚无 `MLeader` 类，2007 版沿用 `Leader` + `MTe
 | 3.5 | 2010—2012 可加载 .NET 3.5。多了 LINQ、`HashSet<T>`。与 2.0 编译的 DLL 不可互用。 |
 | 4.0 | 2013—2014 使用 .NET 4.0。引入 `dynamic`、`Tuple`。 |
 | 4.5 | 2015—2024 使用 .NET 4.5+。选 4.5 作为目标是因为它是该区间各 AutoCAD 自带的最低版本，编译的 DLL 在 4.5~4.8 全系可跑。 |
-| 8.0 | 2025+ 迁移到 .NET 8（Core），脱离 .NET Framework。**不支持 Win7**。 |
+| 8.0 | AutoCAD 2025 迁移到 .NET 8，AutoCAD 2026.1.2 起改用 .NET 10。当前 2025 适配组面向 .NET 8。 |
 
 ### 3. Win7 兼容性
 

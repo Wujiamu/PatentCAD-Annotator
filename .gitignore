@@ -112,5 +112,12 @@ probe-results.rar
 批量测试.rar
 批量测试/
 test-results/
-MU26005942.2稿(1).docx
-MU26005942.dict.json
+*.docx
+*.dict.json
+
+# Raw local acceptance runs. Reviewed evidence can be added explicitly.
+/docs/acceptance-*.json
+/docs/acceptance-*.md
+/docs/test-evidence/acceptance-*/
+/docs/test-evidence/computer-use-diagnostic-*/
+/docs/test-evidence/manual-cad-*/

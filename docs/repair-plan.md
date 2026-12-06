@@ -372,7 +372,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ./office-com-addin/verify-co
 - PASS：列举的现有生产路径可定位，46 个原源码哈希回读一致，历史条目和证据仍保留。工作树状态只增加本计划文件；原清单是本轮更新的已有未跟踪文档。
 - 这些是当前主代理的文档／分派模型核对，不是代码运行、Agent 并行演练或独立验收；修改范围扩大后必须重新检查文件交叉与依赖。
 
-本次核对报告保存在临时证据目录 `C:\Users\wjm\AppData\Local\Temp\PatentMarker-backlog-audit-7c8269e6455e481086377b2b7370dd27` 的 plan-audit-checks.json；项目后续不依赖该临时文件。本文件已保留核对结论。
+本次核对报告保存在临时证据目录 `%USERPROFILE%\AppData\Local\Temp\PatentMarker-backlog-audit-7c8269e6455e481086377b2b7370dd27` 的 plan-audit-checks.json；项目后续不依赖该临时文件。本文件已保留核对结论。
 
 
 
@@ -543,7 +543,7 @@ G17 在 `DictPaletteSession.cs` 使用了 `Func<string, DictEntry>`，2007 组�
 
 第 11.2 节要求「优先修复 VSTest 承载问题」。已定位并解决，未拆散任何 `Theory` 断言，也未新建测试运行器。
 
-**根因**：本工作区根目录 `C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28` 上存在一条 `Everyone : Deny DeleteSubdirectoriesAndFiles` 的 ACL（沙箱运行遗留）。在该 ACL 下，`dotnet vstest <dll>` 在工作区内报告「没有可用测试」且**退出码为 0**——正是 R-030 那类假绿灯。同一程序集复制到 `%TEMP%` 或 `C:\pmvt` 后可正常发现并执行全部测试。已实测对照：`C:\Users\wjm`、`C:\Users\wjm\WorkBuddy` 正常，工作区根目录失败。
+**根因**：本工作区根目录 `<repo-root>` 上存在一条 `Everyone : Deny DeleteSubdirectoriesAndFiles` 的 ACL（沙箱运行遗留）。在该 ACL 下，`dotnet vstest <dll>` 在工作区内报告「没有可用测试」且**退出码为 0**——正是 R-030 那类假绿灯。同一程序集复制到 `%TEMP%` 或 `C:\pmvt` 后可正常发现并执行全部测试。已实测对照：`%USERPROFILE%`、`%USERPROFILE%\WorkBuddy` 正常，工作区根目录失败。
 
 **处理**：新增 `tools/run-office-tests-vstest.ps1`，把已构建的 net48 输出复制到中性临时目录后用真实 VSTest 运行，并强制核对 TRX 的 `total`／`executed`／`passed`——发现 0 个测试或未全部执行即判失败。程序集、依赖与测试代码与构建输出逐字节相同，复制只是运行位置，不是产品改动。
 

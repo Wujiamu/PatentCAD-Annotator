@@ -42,7 +42,7 @@ G15–G18 已有实施／集成记录。本轮重新检查后，确认 **新增 
 ## 2026-10-31 初审基线与使用方式（历史）
 
 - 源码基线：`b945b1a68fec26ada268b5a4ee3ac066386e96ab` 加当前未提交及未跟踪的工作树内容；结论针对当前文件，不代表该提交单独包含这些实现。
-- 执行身份：`DESKTOP-3VJ2A3B\wjm`。审阅者为本次 Codex 主代理；没有独立验收者参与，也没有形成发布放行结论。
+- 执行身份：`WINDOWS-HOST\REDACTED-USER`。审阅者为本次 Codex 主代理；没有独立验收者参与，也没有形成发布放行结论。
 - 范围：五版 CAD 的标注、字典读写与缓存、面板编辑及调度；Word 导出、备份、保存事件与安装；PPT/Visio 的共享读取、绑定、刷新与标注扫描；构建、打包和现有测试的相关入口。属于风险导向 review，不是逐行穷尽审计。
 - 第 2 轮（同日）：补查冲突后的继续编辑、解析命中顺序与频率、编号边界、旧版字符串读写、PATALIGN 旧 Leader 路径、Office 标注身份及原生编辑／安装错误分支。新增 R-013 至 R-021，并补强 R-012 的 L1 证据；第 1 轮 16 个源码哈希回读一致。
 - 已对照 `docs/maintainability-repair-plan.md`、当前实现和既有验收记录。旧清单中已经实现的单源化、CI、图纸会话隔离等不重复列为未修复。
@@ -461,7 +461,7 @@ G15–G18 已有实施／集成记录。本轮重新检查后，确认 **新增 
 | 所有权清单目标已存在时 MoveFile 恢复 | API 局部检查 | FAIL | 未运行完整安装器，没有操作真实 Startup |
 | 其他静态发现的宿主／故障注入回归 | 未执行 | SKIP/BLOCKED | 本轮为 review 与记录；后续按各条关闭标准补验 |
 
-探针运行目录：`C:\Users\wjm\AppData\Local\Temp\PatentMarker-review-20261031-6df49539c8ff44b2a189e6277644f91d`。目录仅含本轮创建的脱敏样本和输出，不是今后构建或测试的依赖。为避免依赖临时目录，下方保留关键结果。
+探针运行目录：`%USERPROFILE%\AppData\Local\Temp\PatentMarker-review-20261031-6df49539c8ff44b2a189e6277644f91d`。目录仅含本轮创建的脱敏样本和输出，不是今后构建或测试的依赖。为避免依赖临时目录，下方保留关键结果。
 
 ```text
 FAIL|routing|height=3.5|angle=75|distance=100|引线拐点过于靠近文字，请调整拾取点。
@@ -530,7 +530,7 @@ FAIL|manifest_partial_rollback|old_backup_exists=True|active_content=partially-w
 
 共 17 个诊断场景，3 PASS、14 FAIL；这些是反例定位结果，不是修复后的测试成绩。三组探针及编号身份检查退出码均为 1。未运行全量测试、构建、安装或 GUI。
 
-本轮临时目录：`C:\Users\wjm\AppData\Local\Temp\PatentMarker-review2-20261031-fa1252a91f1f4252952e5586663f08fd`。没有新增正式测试工程或依赖，也没有把临时文件变成干净检出的前置条件。
+本轮临时目录：`%USERPROFILE%\AppData\Local\Temp\PatentMarker-review2-20261031-fa1252a91f1f4252952e5586663f08fd`。没有新增正式测试工程或依赖，也没有把临时文件变成干净检出的前置条件。
 
 ```text
 FAIL|pending_after_edit|before=True|edited=True|after=False|backup_exists=True
@@ -585,7 +585,7 @@ FAIL|cross_language_number_identity|VBA_dictionary_compare_mode=0|VBA_entries=2|
 - 核心探针 6 项：3 PASS、3 FAIL；Visio 配对 5 项：3 PASS、2 FAIL；绑定刷新 2 项：1 PASS、1 FAIL。合计 13 项，7 PASS、6 FAIL。生产函数原码以最小边界桩执行，未启动任何宿主。
 - R-023 为静态调用链；R-028 为官方 SDK 文档与源码契约核对，两项宿主结果均为 SKIP/BLOCKED，不伪称实测失败。
 - 临时探针初次编译缺少包装类命名空间引用，未执行断言；补齐探针引用后才取得上述结果。此编译问题不是产品发现，没有计入 7 项新增。
-- 目录：`C:\Users\wjm\AppData\Local\Temp\PatentMarker-review-loop-20261031-4dbd14740110460a9b80e1fa0ba7d27b`。已保存可重编译的 `round3-*-probe.cs` 与输出；各组包含 FAIL，退出码 1。真实文件写入／撤销／UI 与保存重开尚未验收。
+- 目录：`%USERPROFILE%\AppData\Local\Temp\PatentMarker-review-loop-20261031-4dbd14740110460a9b80e1fa0ba7d27b`。已保存可重编译的 `round3-*-probe.cs` 与输出；各组包含 FAIL，退出码 1。真实文件写入／撤销／UI 与保存重开尚未验收。
 
 ```text
 FAIL|release_inactive_drawing|before_same=True|after_same=False|expected_height=7.25|actual_height=3.5|actual_arrow=False
@@ -692,7 +692,7 @@ SUMMARY|passed=25|known_failed=7|new_failed=0
 | `office-com-addin/src/PatentOffice.Shared/DictionaryReader.cs` | `2272098c600fdfdb7102e02002975795cc4c2b777538a9bcbbae350ebbc015fd` |
 | `office-com-addin/src/PatentOffice.PowerPoint/PresentationBinding.cs` | `da048be9d1dafc0f8b4f9de070b0e737e08d47fc16a7541bd7565b1136c5e7eb` |
 
-以下证据均位于 `C:\Users\wjm\AppData\Local\Temp\PatentMarker-review-loop-20261031-4dbd14740110460a9b80e1fa0ba7d27b`。关键结果已在本文件保留；临时探针不成为项目构建依赖。
+以下证据均位于 `%USERPROFILE%\AppData\Local\Temp\PatentMarker-review-loop-20261031-4dbd14740110460a9b80e1fa0ba7d27b`。关键结果已在本文件保留；临时探针不成为项目构建依赖。
 
 | 输出／探针 | SHA-256 |
 |---|---|

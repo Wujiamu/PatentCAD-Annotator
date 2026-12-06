@@ -1,6 +1,6 @@
 ﻿G18 green: Visio isolation matrix (fixed sources)
 time=2026-11-02 01:13:04 +08:00
-host=DESKTOP-3VJ2A3B  user=wjm  powershell=5.1.19041.7802
+host=WINDOWS-HOST  user=REDACTED-USER  powershell=5.1.19041.7802
 command=powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\office-com-addin\verify-visio-installer.ps1
 isolation=TestRegistryRoot Software\PatentMarkerTests\Visio-<guid>; install dir under %TEMP%\PatentMarkerVisioInstaller-<guid>; no real registry key or Visio path used
 exit=0

@@ -8,7 +8,7 @@
   "working_tree": "dirty; 用户与其他 Agent 已有修改保留，本轮未修改生产源码。",
   "reviewer": {
     "role": "本轮聊天主代理",
-    "execution_identity": "DESKTOP-3VJ2A3B\\CodexSandboxOffline",
+    "execution_identity": "WINDOWS-HOST\\CodexSandboxOffline",
     "powershell": "7.6.5",
     "runtime": ".NET 10.0.11",
     "formal_release_acceptance": false

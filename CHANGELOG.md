@@ -8,6 +8,12 @@ Adopts [Semantic Versioning](https://semver.org/).
 
 ***
 
+## [Unreleased]
+
+- 更新 README、安装指引和 Word、AutoCAD 操作演示。
+- 重新生成发行制品。Release 构建省略调试符号，Word 模板使用中性构建目录与项目作者信息。
+- 将公开验收记录中的本机标识替换为占位符，保留测试结果与原始制品指纹。仓库下载入口使用当前分支。
+
 ## [1.0.4] - 2026-11-03
 
 本轮为系统性缺陷修复：按 `docs/repair-plan.md` 完成 28 个任务包，覆盖 35 个追踪条目。每项都以同一场景在修复前失败、修复后通过作为闭环，证据在 `docs/test-evidence/repair-*/`。

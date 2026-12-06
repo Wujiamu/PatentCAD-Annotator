@@ -1,9 +1,9 @@
 PatentMarker 2025 部署说明
 ===========================
-版本：1.0.3 candidate (2026-09-12)  待发布
+部署文件版本和哈希见 PatentMarker-release.txt。
 
 
-目标环境：AutoCAD 2025 / 2026+ (R25.0+)，Windows 10+
+目标环境为使用 .NET 8 的 AutoCAD 2025 和 2026。AutoCAD 2026.1.2 起改用 .NET 10，此包尚未在该运行时实机验收。
 
 部署方式（二选一）：
 
@@ -67,7 +67,7 @@ Word 端：
       powershell -ExecutionPolicy Bypass -File .\doctor-2025.ps1
   - 离线层：检查 PatentMarker.dll、自动加载注册表及 LOADER 指向、
     .NET 8 运行时、PatentMarker.log 尾部
-  - 在线层：自动以批处理模式启动 AutoCAD 2025/2026+，
+  - 在线层：以批处理模式启动检测到的 AutoCAD，遵循当前可信路径策略，
     NETLOAD 部署 DLL 并执行 PATDOCTOR 生成 CAD 内诊断报告
   - 参数：-OfflineOnly 仅做离线检查；-NoPause 结束时不等待回车
   - 报告输出到本目录 PatentMarker-doctor-offline-report.txt

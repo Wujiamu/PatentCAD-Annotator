@@ -4,8 +4,8 @@ product=visio
 mode=GREEN (current production rollback)
 powershell=5.1.19041.7802
 os=Microsoft Windows NT 10.0.19045.0
-user=DESKTOP-3VJ2A3B\wjm
-sandbox=C:\Users\wjm\AppData\Local\Temp\PatentMarkerG26Run-d0468caa5aae4674b0a6196ba568d887
+user=WINDOWS-HOST\REDACTED-USER
+sandbox=%TEMP%\PatentMarkerG26Run-d0468caa5aae4674b0a6196ba568d887
 
 sha256|install-visio-addin.ps1|827D2660DF85D16567CAB69BDEBF4E698E8859A209AB6C5714D77F1F150A9F15
 sha256|verify-visio-installer.ps1|03324A76FF217D234EFF686CC6FDB6FEC967BCDACB625DAC43AB176C41D793B3

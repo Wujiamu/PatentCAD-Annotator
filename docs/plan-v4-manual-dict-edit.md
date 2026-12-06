@@ -1,7 +1,7 @@
 # v4.0 实施计划：CAD 字典手动编辑功能
 
 > 状态：**已确认（grill 讨论定稿，2026-08-04）**
-> 计划文件：`C:\Users\wjm\AppData\Roaming\QoderCN\SharedClientCache\cache\plans\CAD字典手动编辑v4.0_task-08b.md`（外部缓存，本文件为工作空间内的正式副本 + 执行跟踪）
+> 计划文件：`%USERPROFILE%\AppData\Roaming\QoderCN\SharedClientCache\cache\plans\CAD字典手动编辑v4.0_task-08b.md`（外部缓存，本文件为工作空间内的正式副本 + 执行跟踪）
 
 ## 1. 目标与核心原则
 

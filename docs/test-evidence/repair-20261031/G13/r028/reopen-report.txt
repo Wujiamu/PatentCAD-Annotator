@@ -3,7 +3,7 @@ PATGEOMVERIFY - geometry regression verification
 RUN_ID: 20261101-162735-f7f29f79
 Time: 2026-11-01 16:27:35
 AutoCAD: (not queried in this build)
-ASSEMBLY_PATH: C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\PatentMarker-2025-deploy\PatentMarker.dll
+ASSEMBLY_PATH: %WORKSPACE%\PatentMarker-2025-deploy\PatentMarker.dll
 ASSEMBLY_SHA256: 34cb28cdf741a3eaa7d56d29fd4669091720cb559ae4a8bd63a7acb933b2a159
 ASSEMBLY_MVID: ebfd4252-f6f7-44e1-b256-fd5778b1642d
 ASSEMBLY_VERSION: 1.0.0+b945b1a68fec26ada268b5a4ee3ac066386e96ab

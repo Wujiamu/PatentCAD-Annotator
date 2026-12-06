@@ -39,7 +39,7 @@ function CheckFrozen($package) {
     if($manifest['artifact.sha256'] -ne $package.sha256 -or $manifest['artifact.mvid'] -ne $package.mvid -or (Hash (Join-Path $package.directory 'PatentMarker-release.txt')) -ne $package.manifest_sha256){throw "Candidate differs from session's frozen identity: $($package.edition)"}
 }
 if($Action -eq 'Prepare') {
-    if(!$CandidateRoot){$CandidateRoot='C:\Users\wjm\WorkBuddy\PatentMarker-acceptance-r3-post-20261018\acceptance-stage'}
+    if(!$CandidateRoot){throw 'Specify -CandidateRoot with the staged acceptance packages.'}
     if(!$SessionDirectory){$SessionDirectory=Join-Path $repo ('docs/test-evidence/manual-cad-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[guid]::NewGuid().ToString('N').Substring(0,6))}
     $SessionDirectory=[IO.Path]::GetFullPath($SessionDirectory)
     if(Test-Path -LiteralPath $SessionDirectory){throw 'Session directory already exists; never overwrite a run'}

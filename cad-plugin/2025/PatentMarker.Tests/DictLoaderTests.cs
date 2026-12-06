@@ -273,29 +273,29 @@ namespace PatentMarker.Tests
             string json = """
             {
                 "metadata": {
-                    "source_file": "MU26005942.2稿(1).docx",
+                    "source_file": "DEMO20260001.2稿(1).docx",
                     "extracted_at": "2026-07-20T14:30:00",
                     "version": "1.0"
                 },
                 "entries": [
-                    { "number": "1", "name": "水壶", "occurrences": 12, "conflicts": [] },
-                    { "number": "2", "name": "壶盖", "occurrences": 5, "conflicts": [] },
-                    { "number": "3", "name": "壶嘴", "occurrences": 3, "conflicts": [] },
-                    { "number": "4", "name": "把手", "occurrences": 2, "conflicts": [] },
-                    { "number": "5", "name": "底座", "occurrences": 4, "conflicts": [] }
+                    { "number": "1", "name": "底座", "occurrences": 12, "conflicts": [] },
+                    { "number": "2", "name": "支架", "occurrences": 5, "conflicts": [] },
+                    { "number": "3", "name": "紧固螺钉", "occurrences": 3, "conflicts": [] },
+                    { "number": "4", "name": "定位销", "occurrences": 2, "conflicts": [] },
+                    { "number": "5", "name": "垫圈", "occurrences": 4, "conflicts": [] }
                 ],
                 "warnings": []
             }
             """;
-            string path = WriteTempJson("MU26005942.dict.json", json);
+            string path = WriteTempJson("DEMO20260001.dict.json", json);
 
             DictModel? result = DictLoader.Load(path);
 
             Assert.NotNull(result);
             Assert.Equal(5, result.Entries.Count);
-            Assert.Equal("水壶", result.Entries[0].Name);
+            Assert.Equal("底座", result.Entries[0].Name);
             Assert.Equal(12, result.Entries[0].Occurrences);
-            Assert.Equal("底座", result.Entries[4].Name);
+            Assert.Equal("垫圈", result.Entries[4].Name);
         }
 
         [Fact]

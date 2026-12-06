@@ -4,8 +4,8 @@ product=visio
 mode=RED (pre-fix replay catch)
 powershell=5.1.19041.7802
 os=Microsoft Windows NT 10.0.19045.0
-user=DESKTOP-3VJ2A3B\wjm
-sandbox=C:\Users\wjm\AppData\Local\Temp\PatentMarkerG22Run-b77ce2c9bbca4bea91f6f28fe103617b
+user=WINDOWS-HOST\REDACTED-USER
+sandbox=%TEMP%\PatentMarkerG22Run-b77ce2c9bbca4bea91f6f28fe103617b
 
 sha256|install-visio-addin.ps1|6DE055AE1095B10379DB6CAF259F4477E5861E057C28AC8A661A99BB17E29A39
 sha256|verify-visio-installer.ps1|C77E261ACEEA43279D2DCE24438C77C9B5825BA2A9E3CD47C539AD6A409B45D6
@@ -55,7 +55,7 @@ PASS: G22 Visio upgrade_after_files_failed_registration — 原 Visio 注册值�
 PASS: G22 Visio upgrade_after_files_failed_sentinel — 非项目哨兵文件与注册项保持不变
 G22: 3 条 Visio 断言失败：upgrade_stage_failed_registration, upgrade_staged_copy_failed_registration, upgrade_old_move_failed
 _registration
-At C:\Users\wjm\AppData\Local\Temp\PatentMarkerG22Run-b77ce2c9bbca4bea91f6f28fe103617b\verify-visio-installer.ps1:544 c
+At %TEMP%\PatentMarkerG22Run-b77ce2c9bbca4bea91f6f28fe103617b\verify-visio-installer.ps1:544 c
 har:9
 +         throw ("G22: {0} 条 Visio 断言失败：{1}" -f $g22Failed.Count, ($g22 ...
 +         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

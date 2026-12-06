@@ -1,0 +1,698 @@
+{
+  "chapters": [
+    {
+      "tag": "Microsoft Word 与 Autodesk® AutoCAD®",
+      "shots": [
+        {
+          "kind": "intro",
+          "file": "cad-checked.png",
+          "crop": [
+            0.4475,
+            0.350495,
+            0.898125,
+            0.866337
+          ],
+          "title": [
+            "专利附图",
+            "标注与查漏"
+          ],
+          "text": [
+            "在 Word 提取编号。",
+            "在 AutoCAD 画引线、查漏标。"
+          ],
+          "footer": "PatentMarker · 从说明书生成可在图上选用的编号字典",
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "duration": 5.2
+        }
+      ]
+    },
+    {
+      "tag": "Word · VBA 导出",
+      "gif": "word-export.gif",
+      "shots": [
+        {
+          "file": "word-main.png",
+          "title": "先写好标记说明",
+          "text": "示例的两个部件是底座和支架。",
+          "duration": 5.4,
+          "loop_seconds": 3.8,
+          "side": true,
+          "source": "Word 实机画面",
+          "from_crop": [
+            0,
+            0,
+            1,
+            0.92
+          ],
+          "crop": [
+            0.125,
+            0.34,
+            0.69,
+            0.89
+          ]
+        },
+        {
+          "file": "word-main.png",
+          "title": "打开 VBA 宏",
+          "text": "按 Alt+F8，也可点「开发工具」里的「宏」。",
+          "duration": 5,
+          "loop_seconds": 3.9,
+          "side": true,
+          "source": "Word 实机画面",
+          "from_crop": [
+            0,
+            0,
+            1,
+            0.98
+          ],
+          "crop": [
+            0,
+            0,
+            0.88,
+            0.54
+          ],
+          "clicks": [
+            {
+              "time": 3.1,
+              "at": [
+                0.16124661246612465,
+                0.16560509554140126
+              ],
+              "label": "打开宏"
+            }
+          ]
+        },
+        {
+          "file": "word-macro-list.png",
+          "title": "选中项目的宏",
+          "text": "在「宏的位置」选共用模板，再选中列表里的项目宏。",
+          "duration": 5.2,
+          "loop_seconds": 4,
+          "side": true,
+          "source": "Word 实机画面",
+          "crop": [
+            0,
+            0,
+            1,
+            0.78
+          ],
+          "clicks": [
+            {
+              "time": 2.9,
+              "at": [
+                0.22566371681415928,
+                0.2823275862068966
+              ],
+              "label": "选择宏"
+            }
+          ]
+        },
+        {
+          "file": "word-macro-selected.png",
+          "title": "运行项目的宏",
+          "text": "选中项目宏后，点击对话框右侧的「运行」。",
+          "duration": 4.5,
+          "loop_seconds": 3.45,
+          "side": true,
+          "source": "Word 实机画面",
+          "crop": [
+            0,
+            0,
+            1,
+            0.74
+          ],
+          "clicks": [
+            {
+              "time": 2.52,
+              "at": [
+                0.8960176991150443,
+                0.16379310344827586
+              ],
+              "label": "运行"
+            }
+          ]
+        },
+        {
+          "file": "word-panel.png",
+          "title": "手动导出字典",
+          "text": "在「专利标注字典工具」里点蓝色的导出按钮。",
+          "duration": 5,
+          "loop_seconds": 4,
+          "side": true,
+          "source": "Word 实机画面",
+          "clicks": [
+            {
+              "time": 2.95,
+              "at": [
+                0.5051813471502591,
+                0.3553113553113553
+              ],
+              "label": "导出字典"
+            }
+          ]
+        },
+        {
+          "file": "word-export-context.png",
+          "title": "确认已导出",
+          "text": "同目录里的字典包含 1 底座和 2 支架。",
+          "duration": 5.1,
+          "loop_seconds": 3.8,
+          "side": true,
+          "source": "Word 实机画面",
+          "crop": [
+            0.135,
+            0.27,
+            0.95,
+            0.895
+          ],
+          "from_crop": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "confirm": 1
+        }
+      ]
+    },
+    {
+      "tag": "AutoCAD · 选编号标注",
+      "gif": "cad-mark.gif",
+      "shots": [
+        {
+          "file": "cad-start.png",
+          "title": "打开字典面板",
+          "text": "在图纸的命令行输入 BZ，再按回车。",
+          "duration": 4.2,
+          "loop_seconds": 3.05,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.146875,
+            0.282178,
+            0.716875,
+            0.815842
+          ],
+          "from_crop": [
+            0,
+            0.00297,
+            0.89375,
+            1
+          ],
+          "detail_crop": [
+            0.115625,
+            0.969307,
+            0.3425,
+            1
+          ],
+          "keys": [
+            {
+              "time": 1.4,
+              "label": "BZ + Enter"
+            }
+          ]
+        },
+        {
+          "file": "cad-wide.png",
+          "title": "字典加载完成",
+          "text": "面板里有 1 底座和 2 支架。",
+          "duration": 3.6,
+          "loop": false,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.005,
+            0.00396,
+            0.915625,
+            0.879208
+          ]
+        },
+        {
+          "file": "cad-wide.png",
+          "title": "双击「1 底座」",
+          "text": "点数保持三点，再双击要标的部件。",
+          "duration": 4.7,
+          "loop_seconds": 4.45,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "from_crop": [
+            0.0275,
+            0.211881,
+            0.815625,
+            0.876238
+          ],
+          "crop": [
+            0.03125,
+            0.224752,
+            0.275,
+            0.623762
+          ],
+          "clicks": [
+            {
+              "time": 2.55,
+              "at": [
+                0.09375,
+                0.557426
+              ],
+              "label": "双击底座",
+              "double": true
+            }
+          ]
+        },
+        {
+          "file": "cad-attach.png",
+          "title": "先点附着点",
+          "text": "从底座的轮廓开始拾取。",
+          "duration": 3.65,
+          "loop_seconds": 3.45,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "from_crop": [
+            0.428125,
+            0.331683,
+            0.925,
+            0.874257
+          ],
+          "crop": [
+            0.45625,
+            0.361386,
+            0.890625,
+            0.853465
+          ],
+          "detail_crop": [
+            0.1125,
+            0.968317,
+            0.469375,
+            0.99901
+          ],
+          "pointer_from": [
+            0.6875,
+            0.752475
+          ],
+          "clicks": [
+            {
+              "time": 2.03,
+              "at": [
+                0.734375,
+                0.710891
+              ],
+              "label": "附着点"
+            }
+          ]
+        },
+        {
+          "file": "cad-bend.png",
+          "title": "再点引线拐点",
+          "text": "在部件外留出空间，决定引线转折。",
+          "duration": 3.5,
+          "loop_seconds": 3.25,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.45625,
+            0.361386,
+            0.890625,
+            0.853465
+          ],
+          "detail_crop": [
+            0.1125,
+            0.968317,
+            0.469375,
+            0.99901
+          ],
+          "pointer_from": [
+            0.734375,
+            0.710891
+          ],
+          "clicks": [
+            {
+              "time": 1.83,
+              "at": [
+                0.8025,
+                0.792079
+              ],
+              "label": "拐点"
+            }
+          ]
+        },
+        {
+          "file": "cad-label.png",
+          "title": "最后放编号",
+          "text": "点击编号要放的位置，三点完成后自动创建。",
+          "duration": 3.65,
+          "loop_seconds": 3.4,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.45625,
+            0.361386,
+            0.890625,
+            0.853465
+          ],
+          "detail_crop": [
+            0.1125,
+            0.968317,
+            0.469375,
+            0.99901
+          ],
+          "pointer_from": [
+            0.8025,
+            0.792079
+          ],
+          "clicks": [
+            {
+              "time": 2.03,
+              "at": [
+                0.85875,
+                0.792079
+              ],
+              "label": "文字位置"
+            }
+          ]
+        },
+        {
+          "file": "cad-missing.png",
+          "title": "编号 1 已落图",
+          "text": "引线连到刚才选择的底座轮廓。按 Esc 结束本轮。",
+          "duration": 3.9,
+          "loop_seconds": 3.2,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.45625,
+            0.361386,
+            0.890625,
+            0.853465
+          ],
+          "confirm": 0.36,
+          "keys": [
+            {
+              "time": 1,
+              "label": "Esc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "AutoCAD · 检测与补标",
+      "gif": "missing-check.gif",
+      "shots": [
+        {
+          "file": "cad-one.png",
+          "title": "点击「检测」",
+          "text": "只标了底座时，点击字典里的检测按钮，也可输入 BZC。",
+          "duration": 4.3,
+          "loop_seconds": 3.9,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "from_crop": [
+            0.03,
+            0.224752,
+            0.8875,
+            0.90198
+          ],
+          "crop": [
+            0.03125,
+            0.224752,
+            0.275,
+            0.623762
+          ],
+          "clicks": [
+            {
+              "time": 2.17,
+              "at": [
+                0.169375,
+                0.485149
+              ],
+              "label": "检测"
+            }
+          ]
+        },
+        {
+          "file": "cad-missing.png",
+          "title": "发现漏标",
+          "text": "「2 支架」带 △ 并显示为橙色。命令行也列出这一项。",
+          "duration": 5.2,
+          "loop_seconds": 4.65,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.043125,
+            0.50198,
+            0.225,
+            0.605941
+          ],
+          "detail_crop": [
+            0.11625,
+            0.910891,
+            0.290625,
+            0.952475
+          ],
+          "confirm": 0.62,
+          "from_crop": [
+            0.03125,
+            0.224752,
+            0.275,
+            0.623762
+          ]
+        },
+        {
+          "file": "cad-missing.png",
+          "title": "双击漏标项",
+          "text": "双击高亮的「2 支架」，开始补标。",
+          "duration": 3.5,
+          "loop_seconds": 3.15,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.03125,
+            0.224752,
+            0.275,
+            0.623762
+          ],
+          "pointer_from": [
+            0.16875,
+            0.485149
+          ],
+          "clicks": [
+            {
+              "time": 1.55,
+              "at": [
+                0.09375,
+                0.578218
+              ],
+              "label": "双击支架",
+              "double": true
+            }
+          ]
+        },
+        {
+          "file": "cad-repair.png",
+          "title": "补标支架",
+          "text": "依次点支架轮廓、拐点和编号位置。",
+          "duration": 5,
+          "loop_seconds": 4.8,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.45625,
+            0.361386,
+            0.890625,
+            0.853465
+          ],
+          "detail_crop": [
+            0.1125,
+            0.968317,
+            0.469375,
+            0.99901
+          ],
+          "trace": true,
+          "pointer_from": [
+            0.68,
+            0.584158
+          ],
+          "clicks": [
+            {
+              "time": 1.12,
+              "at": [
+                0.704375,
+                0.534653
+              ],
+              "label": "附着点"
+            },
+            {
+              "time": 2.45,
+              "at": [
+                0.8025,
+                0.436634
+              ],
+              "label": "拐点"
+            },
+            {
+              "time": 3.68,
+              "at": [
+                0.85875,
+                0.436634
+              ],
+              "label": "文字位置"
+            }
+          ]
+        },
+        {
+          "file": "cad-two.png",
+          "title": "补标后复查",
+          "text": "图纸上已有 1、2 两处标注。再次运行检测确认。",
+          "duration": 4,
+          "loop_seconds": 3.55,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "from_crop": [
+            0.03,
+            0.221782,
+            0.89375,
+            0.887129
+          ],
+          "crop": [
+            0.03125,
+            0.224752,
+            0.275,
+            0.623762
+          ],
+          "clicks": [
+            {
+              "time": 2.03,
+              "at": [
+                0.169375,
+                0.485149
+              ],
+              "label": "复查"
+            }
+          ]
+        },
+        {
+          "file": "cad-checked.png",
+          "title": "全部已标注",
+          "text": "命令行提示「全部字典条目均已标注」。",
+          "duration": 5.55,
+          "loop_seconds": 4.9,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "from_crop": [
+            0.3875,
+            0.287129,
+            0.91875,
+            0.89505
+          ],
+          "crop": [
+            0.45625,
+            0.361386,
+            0.890625,
+            0.853465
+          ],
+          "detail_crop": [
+            0.11625,
+            0.910891,
+            0.290625,
+            0.952475
+          ],
+          "confirm": 0.72
+        }
+      ]
+    },
+    {
+      "tag": "AutoCAD · 日常编辑",
+      "shots": [
+        {
+          "file": "cad-edit.png",
+          "title": "改号与改名",
+          "text": "选中条目后按 F2。修改编号可联动图纸上同号的标注。",
+          "duration": 4.6,
+          "loop_seconds": 4.6,
+          "side": true,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.030625,
+            0.225743,
+            0.29,
+            0.671287
+          ],
+          "keys": [
+            {
+              "time": 0.39,
+              "label": "F2"
+            }
+          ]
+        },
+        {
+          "file": "cad-brace.png",
+          "title": "给部件加大括号",
+          "text": "从面板点「大括号」，指定两端和宽度方向。",
+          "duration": 4.8,
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "crop": [
+            0.02625,
+            0.215842,
+            0.978125,
+            0.869307
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PowerPoint 与 Visio",
+      "gif": "office-dictionary.gif",
+      "shots": [
+        {
+          "kind": "overview",
+          "title": [
+            "同一份字典",
+            "接着标图"
+          ],
+          "text": [
+            "保存文稿后选择字典。",
+            "先选原生线，再从面板选编号。"
+          ],
+          "routes": [
+            [
+              "PowerPoint",
+              "给选中的直线配编号并分组"
+            ],
+            [
+              "Visio",
+              "给选中的一维线配编号框"
+            ]
+          ],
+          "footer": "两个宿主均可检查漏标。",
+          "source": "PowerPoint 与 Visio 操作流程说明",
+          "duration": 7.6
+        }
+      ]
+    },
+    {
+      "tag": "安装与练习",
+      "shots": [
+        {
+          "kind": "end",
+          "file": "cad-checked.png",
+          "crop": [
+            0.4475,
+            0.350495,
+            0.898125,
+            0.866337
+          ],
+          "title": [
+            "专利附图",
+            "标注工具"
+          ],
+          "text": [
+            "按软件版本选择安装包。",
+            "在 README 里用两个编号试一遍。"
+          ],
+          "footer": "Wujiamu / PatentCAD-Annotator",
+          "source": "Autodesk screen shots reprinted courtesy of Autodesk, Inc.",
+          "duration": 4.5
+        }
+      ]
+    }
+  ]
+}

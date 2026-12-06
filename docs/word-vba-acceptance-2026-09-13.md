@@ -9,7 +9,7 @@
 | 项目 | 实际值 |
 |---|---|
 | 时间/时区 | 2026-09-13，Asia/Shanghai |
-| 执行身份 | `desktop-3vj2a3b\codexsandboxoffline`；需要真实 Word 的命令在获准主机上下文执行 |
+| 执行身份 | `WINDOWS-HOST\codexsandboxoffline`；需要真实 Word 的命令在获准主机上下文执行 |
 | Git 验收基线 | 验收开始时为 `master` @ `1a89004`；工作树另有用户原有未跟踪目录，始终未纳入本次候选 |
 | Word | `C:\Program Files\Microsoft Office\Root\Office16\WINWORD.EXE`，Word 16.0 |
 | Office | Click-to-Run `16.0.20326.20144`，x64，zh-cn，ProPlus2024Retail |

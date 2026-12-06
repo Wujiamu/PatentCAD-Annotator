@@ -4,6 +4,13 @@
 
 ***
 
+## 后续发行脱敏（2026-12-06）
+
+- VBA 继续以根目录 `vba/` 为唯一源码。Word 构建为 VBE 缓存使用独立的中性临时目录，并在打包时统一作者字段。
+- `clsSaveHook.cls` 使用 VBA 类导入所需的 CRLF。构建会核对各组件的类型，并确认编译探针在本次生成的模板中执行。LF 对照会被拒绝，修复后通过 Word 16.0 x64 的源导入、隔离安装和真实启动保存矩阵。
+- CAD、PowerPoint 和 Visio 的 Release 构建关闭调试符号生成。分版清单绑定实际发行的 DLL、Word 模板和 VBA 源文件。
+- 当前公开验收记录使用脱敏副本。涉及本机账户、机器名和路径的字段已替换，原始记录及各副本的哈希映射存放在本机的忽略目录中。历史记录内的原始哈希仍指向当时实际验证的材料。
+
 ## 统一项目关系与 Office 面板指引（2026-10-10）
 
 - 从 Office 仓库 `bf471b1532768dcd61524773bb33ef8ca4c7be86` 纳回正式源码、脚本与历史证据；保留独立 DLL、安装身份和打包入口。统一仓库首页说明 Word → CAD / PPT / Visio 三条路线，增加共享边界文档，恢复 Office CI 作业。
@@ -465,7 +472,7 @@
 
 - Marking-section boundary fix (2026-08-05): all five VBA packages and all five CAD paste parsers now honor the document contract `附图标记说明如下：...。` by stopping at the first Chinese full stop before the following `具体实施方式` body. The boundary regression case passes through real Word COM VBA and excludes a body-only `200` marking from the generated JSON; the 2025 parser suite passes 96/96. Existing blank-paragraph handling remains only as a fallback for malformed/legacy text without the required terminator.
 
-- VBA live verification (2026-08-05): Word COM opened the prepared `MU26005942.2稿(1).docx`, imported and executed the six actual VBA modules from all five deployment packages, and produced valid UTF-8 JSON. Fixed Word's CR-only paragraph separators not being recognized when locating the marking section; fixed uppercase suffixes such as `1342A`/`1342B` being lost or misclassified. The prepared document now exports 24 entries with 0 warnings/conflicts; CAD `MarkingTextParser` and all VBA copies are synchronized, with regression tests for CR-only sections and uppercase suffixes. A local eight-document corpus baseline was regenerated from the actual VBA modules; the 2025 test suite passes 95/95.
+- VBA live verification (2026-08-05): Word COM opened the prepared `[redacted sample].2稿(1).docx`, imported and executed the six actual VBA modules from all five deployment packages, and produced valid UTF-8 JSON. Fixed Word's CR-only paragraph separators not being recognized when locating the marking section; fixed uppercase suffixes such as `1342A`/`1342B` being lost or misclassified. The prepared document now exports 24 entries with 0 warnings/conflicts; CAD `MarkingTextParser` and all VBA copies are synchronized, with regression tests for CR-only sections and uppercase suffixes. A local eight-document corpus baseline was regenerated from the actual VBA modules; the 2025 test suite passes 95/95.
 
 - 新增 CAD 端字典编辑闭环（全部 5 个版本同步）：
 

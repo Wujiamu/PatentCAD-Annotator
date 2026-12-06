@@ -4,8 +4,8 @@ product=ppt
 mode=GREEN (current production rollback)
 powershell=5.1.19041.7802
 os=Microsoft Windows NT 10.0.19045.0
-user=DESKTOP-3VJ2A3B\wjm
-sandbox=C:\Users\wjm\AppData\Local\Temp\PatentMarkerG26Run-e8dc58a0dd4148a79543d1e0d619b76c
+user=WINDOWS-HOST\REDACTED-USER
+sandbox=%TEMP%\PatentMarkerG26Run-e8dc58a0dd4148a79543d1e0d619b76c
 
 sha256|install-office-addin.ps1|48CC0ACF5F8132CA8000D8AF5EEB8EAF2A472F6A87480B76C57CDAEFF02D17CB
 sha256|verify-installer.ps1|F25AD4510FF121DFE5DBD24914EAADE8E6928AC8902821567DD1F56F05BA144C
@@ -13,64 +13,64 @@ sha256|OfficeAddin.Common.psm1|1631A78B0AA4C5F557E927CE1CED394C4D346455DF0EB3DEF
 sha256|VisioAddin.Common.psm1|6D45A5299F15424D5AB309111188409B8049D38AF698D3E866CDCFA61D366D36
 
 WARNING: 
-安装未完成，未部署产品文件（安装前没有旧版安装）：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\P
+安装未完成，未部署产品文件（安装前没有旧版安装）：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\P
 owerPoint
-已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\PowerPoint
+已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 %TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\PowerPoint
 下次正常启动 PowerPoint 会自动打开：专利标注字典工具 · PowerPoint。
 面板关闭或最小化后，从 Windows 任务栏或 Alt+Tab 恢复。入口与加载项检查见本包 README.md。
-已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\PowerPoint
+已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 %TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\PowerPoint
 下次正常启动 PowerPoint 会自动打开：专利标注字典工具 · PowerPoint。
 面板关闭或最小化后，从 Windows 任务栏或 Alt+Tab 恢复。入口与加载项检查见本包 README.md。
 WARNING: 
-安装未完成，已恢复旧版产品文件与原注册项：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\Power
+安装未完成，已恢复旧版产品文件与原注册项：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\Power
 Point
 已卸载 PatentOffice.PowerPointAddIn，并移除产品专属文件和 HKCU 注册项。
-已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\PowerPoint
+已安装 PatentOffice.PowerPointAddIn（Office 64 位）至 %TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\PowerPoint
 下次正常启动 PowerPoint 会自动打开：专利标注字典工具 · PowerPoint。
 面板关闭或最小化后，从 Windows 任务栏或 Alt+Tab 恢复。入口与加载项检查见本包 README.md。
 WARNING: 
-卸载未完成，已从恢复副本还原完整产品文件并恢复原注册项：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80
+卸载未完成，已从恢复副本还原完整产品文件并恢复原注册项：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80
 f\PowerPoint
 PASS: G14 部分删除失败后从恢复副本还原完整文件集与注册项。
 WARNING: 测试故障注入：从恢复副本还原产品文件失败。
 WARNING: 
-卸载失败且未能确认完整还原，加载项保持停用。恢复副本保留于：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d
-80f\.PowerPoint.recovery-82af1453be554e1c9e11faf0d4734e8f；卸载暂存目录：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddi
+卸载失败且未能确认完整还原，加载项保持停用。恢复副本保留于：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d
+80f\.PowerPoint.recovery-82af1453be554e1c9e11faf0d4734e8f；卸载暂存目录：%TEMP%\PatentMarkerOfficeAddi
 nTest-21b06d854d4a4e0e83d50be0d4f0d80f\.PowerPoint.uninstall-e4b7c723cab0498e89a21899d457c906
 WARNING: 
 恢复原注册表项失败：Software\PatentMarkerOfficeAddinTests\21b06d854d4a4e0e83d50be0d4f0d80f\Classes\CLSID\{4E9B0E7A-4D92-47AF-A9D7
 -7E769CB367D8}：测试故障注入：注册表恢复单步失败。
 WARNING: 
-卸载失败：产品文件已还原，但原注册项未能恢复（加载项保持停用）。恢复副本保留于：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d
-50be0d4f0d80f\.PowerPoint.recovery-3179b3706fa74202a26f4f6cf5c40abc；卸载暂存目录：C:\Users\wjm\AppData\Local\Temp\PatentMarker
+卸载失败：产品文件已还原，但原注册项未能恢复（加载项保持停用）。恢复副本保留于：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d
+50be0d4f0d80f\.PowerPoint.recovery-3179b3706fa74202a26f4f6cf5c40abc；卸载暂存目录：%TEMP%\PatentMarker
 OfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\.PowerPoint.uninstall-7ed1c5c4e0e24219b337a2beae096940
 WARNING: 
-测试故障注入：清理恢复材料失败。恢复副本保留于：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\.P
-owerPoint.recovery-1d03a4dc09544bcbac845bd690a2cc9e；卸载暂存目录：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-
+测试故障注入：清理恢复材料失败。恢复副本保留于：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\.P
+owerPoint.recovery-1d03a4dc09544bcbac845bd690a2cc9e；卸载暂存目录：%TEMP%\PatentMarkerOfficeAddinTest-
 21b06d854d4a4e0e83d50be0d4f0d80f\.PowerPoint.uninstall-a047437029a042339d692f31a6d430d1
 WARNING: 
-卸载未完成，已从恢复副本还原完整产品文件并恢复原注册项：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80
+卸载未完成，已从恢复副本还原完整产品文件并恢复原注册项：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80
 f\PowerPoint
 WARNING: 测试故障注入：新安装目录半删除。
 WARNING: 
-安装未完成，已恢复旧版产品文件与原注册项：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\Power
+安装未完成，已恢复旧版产品文件与原注册项：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\Power
 Point
 WARNING: 
 恢复原注册表项失败：Software\PatentMarkerOfficeAddinTests\21b06d854d4a4e0e83d50be0d4f0d80f\Classes\CLSID\{4E9B0E7A-4D92-47AF-A9D7
 -7E769CB367D8}：测试故障注入：注册表恢复单步失败。
 WARNING: 
-安装失败：旧版产品文件已还原，但原注册项未能恢复（加载项保持停用）。旧目录备份保留于：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e
+安装失败：旧版产品文件已还原，但原注册项未能恢复（加载项保持停用）。旧目录备份保留于：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e
 83d50be0d4f0d80f\.PowerPoint.rollback-5592a5d7571f4764be0679f0596dc297
 WARNING: 测试故障注入：新安装目录半删除。
 WARNING: 测试故障注入：新安装残片被占用，无法隔离或移除。
 WARNING: 
-清理阻挡旧目录还原的残片失败：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\PowerPoint
+清理阻挡旧目录还原的残片失败：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4f0d80f\PowerPoint
 WARNING: 
-还原的旧产品目录未通过完整性与哈希核对：目标目录缺少匹配的产品所有权清单，已拒绝覆盖或删除：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4
+还原的旧产品目录未通过完整性与哈希核对：目标目录缺少匹配的产品所有权清单，已拒绝覆盖或删除：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4
 e0e83d50be0d4f0d80f\PowerPoint
 WARNING: 
-安装失败且未能确认旧版完整还原，加载项保持停用。旧目录备份保留于：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4
-f0d80f\.PowerPoint.rollback-699ec98c9bd14ae380150229be4e752c；新目录残片：C:\Users\wjm\AppData\Local\Temp\PatentMarkerOfficeAd
+安装失败且未能确认旧版完整还原，加载项保持停用。旧目录备份保留于：%TEMP%\PatentMarkerOfficeAddinTest-21b06d854d4a4e0e83d50be0d4
+f0d80f\.PowerPoint.rollback-699ec98c9bd14ae380150229be4e752c；新目录残片：%TEMP%\PatentMarkerOfficeAd
 dinTest-21b06d854d4a4e0e83d50be0d4f0d80f\.PowerPoint.failed-7116f6330545441fa38973711e6c0ab0
 PASS: G18 uninstall_file_restore_failed_registration_disabled — 注册项全部移除，加载项保持停用
 PASS: G18 uninstall_file_restore_failed_material_kept — 保留的恢复副本完整

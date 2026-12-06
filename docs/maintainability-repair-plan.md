@@ -311,7 +311,7 @@
 - `build.ps1 -Static`：通过，但有 13 条非阻断跨版本漂移警告（新增 `IO/RuntimeHost.cs` 的 2025 可空性差异属于预期版本适配）；
 - `check-version-sync.ps1`：`NumberIdentity.cs`、`PatSettings.cs` 两项关键共享契约通过，其余差异符合 API/TFM/JSON 版本矩阵或待人工确认；
 - `node downlevel-port.js`：dry-run，0 个残留语法问题，未写入文件；
-- `package.ps1 -Version all`：五版暂存和 2013/2015 ILRepack 引用检查通过，最新暂存目录为 `C:\Users\wjm\AppData\Local\Temp\PatentCAD-Annotator-release-20260806-000022`；未覆盖现有部署包；
+- `package.ps1 -Version all`：五版暂存和 2013/2015 ILRepack 引用检查通过，最新暂存目录为 `%USERPROFILE%\AppData\Local\Temp\PatentCAD-Annotator-release-20260806-000022`；未覆盖现有部署包；
 - 本机未发现 AutoCAD 2007 或 2025 可执行文件；AutoCAD 2026 的 COM 启动尝试返回 `80080005 (CO_E_SERVER_EXEC_FAILURE)`，未形成可重复的交互式主机验证。
 
 ## 7. 本轮按顺序执行情况
@@ -374,7 +374,7 @@
 按本计划“先降低复制、再扩大拆分”的顺序，完成了第一批跨版本源码收敛：
 
 - 新增 `cad-plugin/Shared/` 作为唯一共享源，收纳 `NumberIdentity`、`PatSettings`、`DictDiff`、`DictConflict`、`MarkingTextParser` 和 `Language` 六个不依赖 AutoCAD 实体的模块；五个 `PatentMarker.csproj` 通过链接编译，仍保留各自 .NET/AutoCAD SDK 边界，没有把五版合并成一个 DLL。
-- 删除五个版本目录中的 30 份旧副本；删除前已备份到 `C:\Users\wjm\AppData\Local\Temp\PatentCAD-shared-source-backup-20260806-151835`。2025 单元测试和 2010/2013/2015 模拟测试项目同步改为链接共享源。
+- 删除五个版本目录中的 30 份旧副本；删除前已备份到 `%USERPROFILE%\AppData\Local\Temp\PatentCAD-shared-source-backup-20260806-151835`。2025 单元测试和 2010/2013/2015 模拟测试项目同步改为链接共享源。
 - `build.ps1 -Static` 新增共享层存在性、五版项目链接和“禁止本地重复副本”检查；`check-version-sync.ps1` 改为校验共享源，而不是要求同名文件复制到五个版本目录。构建脚本的版本信息也同步为五版 Leader + MText。
 - 本轮实际验证：`build.ps1 -Structure` 通过；`build.ps1 -Static` 通过（7 条既有版本差异警告）；五版 `build.ps1 -Version all` 通过；2025 单元测试 106/106 通过；2010/2013/2015 模拟测试各 5/5，共 15/15；`check-version-sync.ps1` 共享层检查通过。
 
@@ -388,7 +388,7 @@
 - 新增 `Shared/Palette/DictPaletteCadService.cs`，集中处理文档锁、事务、Leader/MText 编号同步和批量删除；面板只负责确认、状态提示和刷新。
 - 新增 `Shared/Cad/PatEntityHelper.cs`，收敛五个版本重复的 Leader/MText/DBText 识别与文字更新辅助代码。
 - 新增 `Shared/Palette/DictPaletteSession.cs`，收敛五个版本重复的当前字典、Diff 基线、筛选结果及统计逻辑；删除五个版本中的本地副本。
-- 当前拆分的增量回滚备份为 `C:\Users\wjm\AppData\Local\Temp\PatentCAD-palette-split-backup-20260806-20260806-160731` 和 `C:\Users\wjm\AppData\Local\Temp\PatentCAD-session-split-backup-20260806-162727`；前一批共享层备份仍保留。
+- 当前拆分的增量回滚备份为 `%USERPROFILE%\AppData\Local\Temp\PatentCAD-palette-split-backup-20260806-20260806-160731` 和 `%USERPROFILE%\AppData\Local\Temp\PatentCAD-session-split-backup-20260806-162727`；前一批共享层备份仍保留。
 - 本轮最终复核：五版本 `build.ps1 -Version all` 通过；模拟宿主测试 2010/2013/2015 各 7/7，共 21/21；2025 单元测试 108/108；`build.ps1 -Structure`、`build.ps1 -Static`、`check-version-sync.ps1`、`check-api-contract.ps1 -Version all` 和 `git diff --check` 均通过。2025 构建仍有既有 WindowsBase/可空性警告，无错误。
 
 至此，字典会话、字典工作流和 CAD 实体事务已经形成可独立复核的边界。剩余 `DictPaletteControl` 的纯 WinForms 视图布局与事件生命周期仍需要交互式 AutoCAD/WinForms 主机验证；在缺少该主机时不继续做高风险的视图对象拆分，也不把本轮结果表述为完整 UI 重构。
@@ -396,9 +396,9 @@
 ## 13. 2026-08-06 视图渲染拆分与人工校验入口
 
 - 新增 `Shared/Palette/DictPaletteViewRenderer.cs`，集中列表行创建、Diff 高亮、比较列宽、筛选结果和空字典状态；五个版本通过源码链接编译，`DictPaletteControl` 保留计时器、事件、对话框和 AutoCAD 宿主交互。
-- 本批拆分前已建立回滚备份 `C:\Users\wjm\AppData\Local\Temp\PatentCAD-view-split-backup-20260806-184712`（16 个文件）。
+- 本批拆分前已建立回滚备份 `%USERPROFILE%\AppData\Local\Temp\PatentCAD-view-split-backup-20260806-184712`（16 个文件）。
 - 自动复核已通过：五版本构建、2010/2013/2015 模拟测试各 7/7（共 21/21）、2025 单元测试 108/108、Structure/Static/Sync/API 检查及 `git diff --check`。
-- 已准备临时人工校验目录 `C:\Users\wjm\AppData\Local\Temp\PatentCAD-manual-check-2025-20260806-185637`，包含构建后的 2025 DLL、两份黄金字典和 `load-and-check-2025.scr`。由于 Core Console 从模板创建空 DWG 未在限定时间内返回，未把空 DWG 生成标记为成功；人工校验时应在 AutoCAD 2026 中新建空图，另存为 `refactor-smoke-2025.dwg`，并把对应字典放在同一目录。
+- 已准备临时人工校验目录 `%USERPROFILE%\AppData\Local\Temp\PatentCAD-manual-check-2025-20260806-185637`，包含构建后的 2025 DLL、两份黄金字典和 `load-and-check-2025.scr`。由于 Core Console 从模板创建空 DWG 未在限定时间内返回，未把空 DWG 生成标记为成功；人工校验时应在 AutoCAD 2026 中新建空图，另存为 `refactor-smoke-2025.dwg`，并把对应字典放在同一目录。
 - 当前已到人工校验入口，尚未声称交互式 AutoCAD/WinForms 通过。人工校验应只使用临时副本，重点覆盖 `BZ` 生命周期、`BZM` 三点/无限点、字典刷新/Diff、改号同步、PAT 删除不误伤非 PAT、多文档切换和关闭重开。
 
 ## 14. 2026-08-15 真实宿主解锁与技术债三阶段清理（v4.5-v4.7）

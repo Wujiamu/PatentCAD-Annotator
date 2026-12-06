@@ -9,7 +9,7 @@
 # scope: L0 only. Proves the changed files stay C# 2.0-legal; proves nothing about runtime.
 #
   所有项目均是最新的，无法还原。
-  G16LangGate -> C:\Users\wjm\WorkBuddy\2026-06-20-00-50-28\docs\test-evidence\repair-review-20261101\G16\langgate\bin\Release\net8.0-windows\G16LangGate.dll
+  G16LangGate -> %WORKSPACE%\docs\test-evidence\repair-review-20261101\G16\langgate\bin\Release\net8.0-windows\G16LangGate.dll
 
 已成功生成。
     0 个警告
